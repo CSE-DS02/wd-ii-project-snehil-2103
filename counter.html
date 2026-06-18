@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tab Warning & Secure Chat</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .warning-box {
+        background: #ffebee;
+        border: 2px solid #f44336;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+
+    .chat-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    #messages {
+        height: 300px;
+        overflow-y: auto;
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: #fafafa;
+    }
+
+    .message {
+        background: #e3f2fd;
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 5px;
+    }
+
+    .input-area {
+        display: flex;
+        gap: 10px;
+    }
+
+    input {
+        flex: 1;
+        padding: 10px;
+    }
+
+    button {
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="warning-box">
+        <h2>Warning Counter</h2>
+        <p>Tab Switch Warnings: <strong id="warningCount">0</strong></p>
+    </div>
+
+    <div class="chat-container">
+        <h2>Chat</h2>
+
+        <div id="messages"></div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Type a message..."
+                autocomplete="off">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let warnings = 0;
+
+    // Detect tab/window switching
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            warnings++;
+            document.getElementById("warningCount").textContent = warnings;
+
+            alert(
+                "Warning! You switched tabs/windows.\n" +
+                "Total warnings: " + warnings
+            );
+        }
+    });
+
+    function sendMessage() {
+        const input = document.getElementById("messageInput");
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        const msg = document.createElement("div");
+        msg.className = "message";
+        msg.textContent = text;
+
+        document.getElementById("messages").appendChild(msg);
+
+        input.value = "";
+    }
+
+    // Block Copy
+    document.addEventListener("copy", function(e) {
+        e.preventDefault();
+        alert("Copying is not allowed.");
+    });
+
+    // Block Cut
+    document.addEventListener("cut", function(e) {
+        e.preventDefault();
+        alert("Cutting is not allowed.");
+    });
+
+    // Block Paste
+    document.addEventListener("paste", function(e) {
+        e.preventDefault();
+        alert("Pasting is not allowed.");
+    });
+
+    // Block Right Click
+    document.addEventListener("contextmenu", function(e) {
+        e.preventDefault();
+    });
+
+    // Block common shortcuts
+    document.addEventListener("keydown", function(e) {
+
+        if (
+            (e.ctrlKey && ['c','v','x','a'].includes(e.key.toLowerCase()))
+            ||
+            e.key === "F12"
+            ||
+            (e.ctrlKey && e.shiftKey &&
+             ['i','j','c'].includes(e.key.toLowerCase()))
+        ) {
+            e.preventDefault();
+        }
+    });
+</script>
+
+</body>
+</html>
